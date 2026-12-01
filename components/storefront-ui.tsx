@@ -235,8 +235,8 @@ function AccompanimentModal({
 
 export function Logo() {
   return (
-    <Link
-      href="/"
+    <a
+      href="https://friday-restaurant.rw"
       className="flex items-center gap-2.5"
       aria-label="Friday Restaurant home"
     >
@@ -245,15 +245,14 @@ export function Logo() {
         alt="Friday Restaurant"
         width={100}
         height={100}
-        className="object-contain size-10 "
+        className="size-10 object-contain"
       />
-      <span className="font-head lg:text-2xl text-xl tracking-tight">
+      <span className="font-head text-xl tracking-tight lg:text-2xl">
         Friday<span className="text-friday">.</span>
       </span>
-    </Link>
+    </a>
   );
 }
-
 export function StoreHeader({ minimal = false }: { minimal?: boolean }) {
   const cart = useAppSelector((state) => state.app.cart);
   const cartInitialized = useAppSelector((state) => state.app.initialized);
