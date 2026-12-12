@@ -424,7 +424,7 @@ export function StoreHeader({ minimal = false }: { minimal?: boolean }) {
 export function StoreFooter() {
   return (
     <>
-      <footer className="bg-charcoal text-white z-200 mt-10">
+      <footer className="bg-charcoal text-white z-200 mt-20">
         <div className="shell grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <Logo />
