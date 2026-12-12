@@ -4,6 +4,7 @@ export interface MenuItemFields {
   id: string;
   name: string;
   slug: string;
+  category?: string;
   description: string;
   longDescription?: string;
   price: number;
@@ -23,6 +24,7 @@ const menuItemSchema = new Schema<MenuItemFields>(
     id: { type: String, required: true, unique: true, trim: true },
     name: { type: String, required: true, trim: true, maxlength: 120 },
     slug: { type: String, required: true, unique: true, trim: true, lowercase: true },
+    category: { type: String, trim: true, maxlength: 50 },
     description: { type: String, required: true, trim: true, maxlength: 1000 },
     longDescription: { type: String, trim: true, maxlength: 5000 },
     price: { type: Number, required: true, min: 0 },
@@ -36,7 +38,11 @@ const menuItemSchema = new Schema<MenuItemFields>(
 );
 
 const cachedMenuItem = models.MenuItem as Model<MenuItemFields> | undefined;
-if (cachedMenuItem && !cachedMenuItem.schema.path("longDescription")) {
+if (
+  cachedMenuItem &&
+  (!cachedMenuItem.schema.path("longDescription") ||
+    !cachedMenuItem.schema.path("category"))
+) {
   delete models.MenuItem;
 }
 

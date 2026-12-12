@@ -19,6 +19,7 @@ type MenuForm = {
   id: string;
   name: string;
   slug: string;
+  category: string;
   description: string;
   longDescription: string;
   price: string;
@@ -30,6 +31,7 @@ const emptyMenuForm: MenuForm = {
   id: "",
   name: "",
   slug: "",
+  category: "",
   description: "",
   longDescription: "",
   price: "",
@@ -198,6 +200,7 @@ function MenuManagement() {
       id: item.id,
       name: item.name,
       slug: item.slug,
+      category: item.category?.name ?? "",
       description: item.description,
       longDescription: item.longDescription ?? "",
       price: String(item.price),
@@ -345,6 +348,22 @@ function MenuManagement() {
                     setForm({ ...form, slug: event.target.value })
                   }
                 />
+              </label>
+              <label className="text-sm font-semibold">
+                Category
+                <select
+                  className={`${inputClass} mt-1`}
+                  value={form.category}
+                  required
+                  onChange={(event) =>
+                    setForm({ ...form, category: event.target.value })
+                  }
+                >
+                  <option value="">Choose a category</option>
+                  <option value="Chicken">Chicken</option>
+                  <option value="Fish">Fish</option>
+                  <option value="Burgers">Burgers</option>
+                </select>
               </label>
               <label className="text-sm font-semibold">
                 Price (RWF)

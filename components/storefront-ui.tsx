@@ -272,6 +272,7 @@ export function StoreHeader({ minimal = false }: { minimal?: boolean }) {
   const links = [
     ["Home", "/"],
     ["Menu", "/#products"],
+    ["Explore", "/explore"],
     ["About", "/#about"],
     ["Contact", "/contact"],
   ];
@@ -562,8 +563,7 @@ export function FoodCard({
   return (
     <>
     <article
-      className="food-shadow group overflow-hidden rounded-[1.75rem] bg-white sm:
-    w-60 md:max-w-96 max-md:flex-1 min-w-60"
+      className="food-shadow group h-full w-full min-w-0 overflow-hidden rounded-[1.75rem] bg-white"
     >
       <Link
         href={`/food/${food.slug}`}
@@ -595,7 +595,7 @@ export function FoodCard({
           </div>
           <span className="flex shrink-0 items-center gap-1 text-xs font-bold">
             <Star size={14} className="fill-amber-400 text-amber-400" />
-            {food.rating}
+            {food.rating ?? "New"}
           </span>
         </div>
         <div className="mt-5 flex items-center justify-between">

@@ -47,9 +47,9 @@ All APIs are implemented as Next.js Route Handlers under `app/api`:
 - `PATCH /api/orders` — customer delivery confirmation with `{ "orderNumber": "...", "phone": "..." }`. The phone must match the order, and customers can confirm only orders marked as on the way; admins can still mark delivery from the dashboard.
 - `GET /api/admin/orders` — admin-only paginated order list. Supports `status`, `search`, `page` (1-based), and `pageSize` (`10`, `20`, `50`, or `100`) query parameters. Returns the filtered `total`, current `page`, `pageSize`, and `pages` alongside the orders; status counts remain global.
 - `PATCH /api/admin/orders` — admin-only order status update or manual payment reconciliation with `{ "id": "...", "status": "..." }` or `{ "id": "...", "paymentStatus": "pending" | "paid" | "failed", "paymentReference": "..." }`.
-- `GET /api/menu` — public menu catalog used by the storefront and checkout.
+- `GET /api/menu` — public menu catalog used by checkout and cart sync. The storefront can request `page` (1-based), `pageSize` (1–50), `category` (`all`, `chicken`, `fish`, or `burgers`), and `search`; filtered requests include `total`, `page`, `pageSize`, and `pages`.
 - `GET /api/admin/menu` — admin-only menu listing.
-- `POST`, `PATCH`, and `DELETE /api/admin/menu` — admin-only menu item create/update/disable operations. Disable is non-destructive; old order items retain their saved names and prices.
+- `POST`, `PATCH`, and `DELETE /api/admin/menu` — admin-only menu item create/update/disable operations. Menu items have a `category` of `Chicken`, `Fish`, or `Burgers`. Disable is non-destructive; old order items retain their saved names and prices.
 - `POST /api/contact` — save a customer message to the support inbox.
 - `GET` and `PATCH /api/admin/messages` — admin-only customer message inbox and status management.
 - `GET /api/admin/reports?days=7|30|90` — admin-only paid-revenue, order, payment, and best-seller report.

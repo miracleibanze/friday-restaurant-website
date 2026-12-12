@@ -10,6 +10,7 @@ export type Food = {
   id: string;
   name: string;
   slug: string;
+  category?: Category;
   description: string;
   longDescription?: string;
   price: number;
@@ -18,5 +19,4 @@ export type Food = {
   rating?: number;
   calories?: number;
   image: string;
-  category?: Category;
 };

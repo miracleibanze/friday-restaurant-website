@@ -6,6 +6,7 @@ export const dynamic = "force-dynamic";
 
 const publicPages = [
   "/",
+  "/explore",
   "/contact",
   "/faq",
   "/privacy-policy",

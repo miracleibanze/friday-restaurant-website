@@ -34,6 +34,7 @@ export function isAccompaniments(value: unknown): value is Accompaniments {
 
 export function isFullChicken(food: Pick<Food, "name" | "slug">) {
   const searchableName = `${food.name} ${food.slug}`.toLowerCase();
+  if (searchableName.includes("no accompaniment")) return false;
   return searchableName.includes("full-chicken") ||
     searchableName.includes("full chicken") ||
     searchableName.includes("whole-chicken") ||

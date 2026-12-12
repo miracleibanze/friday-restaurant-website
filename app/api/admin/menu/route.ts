@@ -62,6 +62,15 @@ function validImageDataUrl(image: string) {
 
 function validateFields(body: Record<string, unknown>) {
   const name = typeof body.name === "string" ? body.name.trim() : "";
+  const category =
+    typeof body.category === "string"
+      ? body.category.trim()
+      : typeof body.category === "object" &&
+          body.category !== null &&
+          "name" in body.category &&
+          typeof body.category.name === "string"
+        ? body.category.name.trim()
+        : "";
   const description =
     typeof body.description === "string" ? body.description.trim() : "";
   const longDescription =
@@ -81,6 +90,7 @@ function validateFields(body: Record<string, unknown>) {
   if (
     !name ||
     name.length > 120 ||
+    !["Chicken", "Fish", "Burgers"].includes(category) ||
     !description ||
     description.length > 1000 ||
     longDescription === null ||
@@ -97,7 +107,16 @@ function validateFields(body: Record<string, unknown>) {
   }
   const slug = slugify(typeof body.slug === "string" ? body.slug : name);
   if (!slug) return null;
-  return { name, description, longDescription, image, price, prepTime, slug };
+  return {
+    name,
+    category,
+    description,
+    longDescription,
+    image,
+    price,
+    prepTime,
+    slug,
+  };
 }
 
 export async function GET(request: NextRequest) {
