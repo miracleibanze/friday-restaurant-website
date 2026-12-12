@@ -54,7 +54,7 @@ export default function MenuBrowser({
     let active = true;
     const params = new URLSearchParams({
       page: String(page),
-      pageSize: "9",
+      pageSize: "12",
       category,
     });
     if (search) params.set("search", search);
