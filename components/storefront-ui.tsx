@@ -45,11 +45,8 @@ export const buttonClass =
 
 export function useAddFood() {
   const dispatch = useAppDispatch();
-  return (
-    food: Food,
-    quantity = 1,
-    accompaniments?: Accompaniments,
-  ) => dispatch(addToCart({ food, quantity, accompaniments }));
+  return (food: Food, quantity = 1, accompaniments?: Accompaniments) =>
+    dispatch(addToCart({ food, quantity, accompaniments }));
 }
 
 function AccompanimentModal({
@@ -113,7 +110,10 @@ function AccompanimentModal({
         <div className="min-h-0 overflow-y-auto p-4 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
-              <h2 id="accompaniment-title" className="font-display sm:text-2xl text-xl">
+              <h2
+                id="accompaniment-title"
+                className="font-display sm:text-2xl text-xl"
+              >
                 {displayFoodName(food.name)}
               </h2>
               <p className="mt-1 line-clamp-2 text-sm leading-6 text-stone-500">
@@ -131,12 +131,16 @@ function AccompanimentModal({
                 type="button"
                 aria-label="Decrease quantity"
                 disabled={quantity <= 1}
-                onClick={() => setQuantity((current) => Math.max(1, current - 1))}
+                onClick={() =>
+                  setQuantity((current) => Math.max(1, current - 1))
+                }
                 className="flex size-8 items-center justify-center rounded-full bg-stone-100 disabled:opacity-40"
               >
                 <Minus size={14} />
               </button>
-              <span className="w-5 text-center font-bold text-charcoal">{quantity}</span>
+              <span className="w-5 text-center font-bold text-charcoal">
+                {quantity}
+              </span>
               <button
                 type="button"
                 aria-label="Increase quantity"
@@ -413,97 +417,98 @@ export function StoreHeader({ minimal = false }: { minimal?: boolean }) {
           </nav>
         )}
       </header>
-      
     </>
   );
 }
 
 export function StoreFooter() {
-  return (<>
-    <footer className="bg-charcoal text-white z-[200]">
-      <div className="shell grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
-        <div>
-          <Logo />
-          <p className="mt-5 max-w-xs text-sm leading-7 text-stone-300">
-            Good food, good mood. Made fresh in Kigali and delivered with care.
-          </p>
-          <div className="mt-5 flex gap-3">
-            <span className="flex size-9 items-center justify-center rounded-full bg-white/10">
-              <Camera size={17} />
-            </span>
-            <span className="flex size-9 items-center justify-center rounded-full bg-white/10">
-              <MessageCircle size={17} />
-            </span>
-          </div>
-        </div>
-        <div>
-          <p className="font-display text-lg">Explore</p>
-          <div className="mt-5 flex flex-col gap-3 text-sm text-stone-300">
-            <Link href="/#products">Our Menu</Link>
-            <Link href="/order-tracking">Track an order</Link>
-            <Link href="/faq">FAQs</Link>
-          </div>
-        </div>
-        <div>
-          <p className="font-display text-lg">Legal</p>
-          <div className="mt-5 flex flex-col gap-3 text-sm text-stone-300">
-            <Link href="/privacy-policy">Privacy policy</Link>
-            <Link href="/terms">Terms of service</Link>
-            <Link href="/contact">Contact us</Link>
-          </div>
-        </div>
-        <div>
-          <p className="font-display text-lg">Visit Friday</p>
-          <div className="mt-5 space-y-3 text-sm text-stone-300">
-            <a
-              href="https://maps.app.goo.gl/eBU9cRuow38Rpp316"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex gap-3"
-            >
-              <MapPin size={18} className="text-friday" /> Kigali, Kicukiro
-            </a>
-            <a href="tel:+250782578829" className="flex gap-3">
-              <Phone size={18} className="text-friday" /> 0782578829
-            </a>
-            <a
-              href={`https://mail.google.com/mail/?view=cm&to=${encodeURIComponent("amosndayam@gmail.com")}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex gap-3"
-            >
-              <Mail size={18} className="text-friday" />{" "}
-              amosndayam@gmail.com
-            </a>
-            <p className="flex gap-3">
-              <Clock3 size={18} className="text-friday" /> Daily, 10:00–22:30
+  return (
+    <>
+      <footer className="bg-charcoal text-white z-200 mt-10">
+        <div className="shell grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <Logo />
+            <p className="mt-5 max-w-xs text-sm leading-7 text-stone-300">
+              Good food, good mood. Made fresh in Kigali and delivered with
+              care.
             </p>
+            <div className="mt-5 flex gap-3">
+              <span className="flex size-9 items-center justify-center rounded-full bg-white/10">
+                <Camera size={17} />
+              </span>
+              <span className="flex size-9 items-center justify-center rounded-full bg-white/10">
+                <MessageCircle size={17} />
+              </span>
+            </div>
+          </div>
+          <div>
+            <p className="font-display text-lg">Explore</p>
+            <div className="mt-5 flex flex-col gap-3 text-sm text-stone-300">
+              <Link href="/#products">Our Menu</Link>
+              <Link href="/order-tracking">Track an order</Link>
+              <Link href="/faq">FAQs</Link>
+            </div>
+          </div>
+          <div>
+            <p className="font-display text-lg">Legal</p>
+            <div className="mt-5 flex flex-col gap-3 text-sm text-stone-300">
+              <Link href="/privacy-policy">Privacy policy</Link>
+              <Link href="/terms">Terms of service</Link>
+              <Link href="/contact">Contact us</Link>
+            </div>
+          </div>
+          <div>
+            <p className="font-display text-lg">Visit Friday</p>
+            <div className="mt-5 space-y-3 text-sm text-stone-300">
+              <a
+                href="https://maps.app.goo.gl/eBU9cRuow38Rpp316"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex gap-3"
+              >
+                <MapPin size={18} className="text-friday" /> Kigali, Kicukiro
+              </a>
+              <a href="tel:+250782578829" className="flex gap-3">
+                <Phone size={18} className="text-friday" /> 0782578829
+              </a>
+              <a
+                href={`https://mail.google.com/mail/?view=cm&to=${encodeURIComponent("amosndayam@gmail.com")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex gap-3"
+              >
+                <Mail size={18} className="text-friday" /> amosndayam@gmail.com
+              </a>
+              <p className="flex gap-3">
+                <Clock3 size={18} className="text-friday" /> Daily, 10:00–22:30
+              </p>
+            </div>
           </div>
         </div>
-      </div>
-      <div className="border-t border-white/10 py-6 text-center text-xs text-stone-300 flex justify-center items-center flex-wrap gap-2">
-        <span className="text-center">
-          © {new Date().getFullYear()} Friday Restaurant. All rights reserved.
-        </span>
-        <Link href="/admin" className="text-center cursor-pointer">
-          Made in Kigali.
-        </Link>
-      </div>
-      <div className="mt-6 border-t border-stone-200/70 pt-2 pb-6 text-center">
-        <p className="text-xs text-stone-300">
-          Website by{" "}
-          <a
-            href="https://ibanze-miracle.vercel.app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold text-stone-300 transition hover:text-amber-100 inline-flex items-center justify-center"
-          >
-            IBANZE Miracle{" "}
-            <ExternalLink size={12} className="inline-block ml-1" />
-          </a>
-        </p>
-      </div>
-    </footer></>
+        <div className="border-t border-white/10 py-6 text-center text-xs text-stone-300 flex justify-center items-center flex-wrap gap-2">
+          <span className="text-center">
+            © {new Date().getFullYear()} Friday Restaurant. All rights reserved.
+          </span>
+          <Link href="/admin" className="text-center cursor-pointer">
+            Made in Kigali.
+          </Link>
+        </div>
+        <div className="mt-6 border-t border-stone-200/70 pt-2 pb-6 text-center">
+          <p className="text-xs text-stone-300">
+            Website by{" "}
+            <a
+              href="https://ibanze-miracle.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-stone-300 transition hover:text-amber-100 inline-flex items-center justify-center"
+            >
+              IBANZE Miracle{" "}
+              <ExternalLink size={12} className="inline-block ml-1" />
+            </a>
+          </p>
+        </div>
+      </footer>
+    </>
   );
 }
 
@@ -553,78 +558,72 @@ export function FoodCard({
   add,
 }: {
   food: Food;
-  add: (
-    food: Food,
-    quantity?: number,
-    accompaniments?: Accompaniments,
-  ) => void;
+  add: (food: Food, quantity?: number, accompaniments?: Accompaniments) => void;
 }) {
   const [showAccompanimentModal, setShowAccompanimentModal] = useState(false);
   return (
     <>
-    <article
-      className="food-shadow group h-full w-full min-w-0 overflow-hidden rounded-[1.75rem] bg-white"
-    >
-      <Link
-        href={`/food/${food.slug}`}
-        className="relative block aspect-[4/3] overflow-hidden bg-stone-100"
-      >
-        <FoodImage
-          src={food.image}
-          alt={displayFoodName(food.name)}
-          className="size-full object-cover transition duration-700 group-hover:scale-105"
-        />
-        {!food.available && (
-          <span className="absolute inset-0 flex items-center justify-center bg-charcoal/60 font-bold text-white">
-            Currently unavailable
-          </span>
-        )}
-      </Link>
-      <div className="p-5">
-        <div className="flex items-start justify-between gap-3">
-          <div className="mb-auto">
-            <Link
-              href={`/food/${food.slug}`}
-              className="text-xl font-bold leading-tight transition hover:text-friday"
-            >
-              {displayFoodName(food.name)}
-            </Link>
-            <p className="mt-2 line-clamp-2 text-sm leading-tight text-stone-500">
-              {food.description}
-            </p>
+      <article className="food-shadow group h-full w-full min-w-0 overflow-hidden rounded-[1.75rem] bg-white">
+        <Link
+          href={`/food/${food.slug}`}
+          className="relative block aspect-[4/3] overflow-hidden bg-stone-100"
+        >
+          <FoodImage
+            src={food.image}
+            alt={displayFoodName(food.name)}
+            className="size-full object-cover transition duration-700 group-hover:scale-105"
+          />
+          {!food.available && (
+            <span className="absolute inset-0 flex items-center justify-center bg-charcoal/60 font-bold text-white">
+              Currently unavailable
+            </span>
+          )}
+        </Link>
+        <div className="p-5">
+          <div className="flex items-start justify-between gap-3">
+            <div className="mb-auto">
+              <Link
+                href={`/food/${food.slug}`}
+                className="text-xl font-bold leading-tight transition hover:text-friday"
+              >
+                {displayFoodName(food.name)}
+              </Link>
+              <p className="mt-2 line-clamp-2 text-sm leading-tight text-stone-500">
+                {food.description}
+              </p>
+            </div>
+            <span className="flex shrink-0 items-center gap-1 text-xs font-bold">
+              <Star size={14} className="fill-amber-400 text-amber-400" />
+              {food.rating ?? "New"}
+            </span>
           </div>
-          <span className="flex shrink-0 items-center gap-1 text-xs font-bold">
-            <Star size={14} className="fill-amber-400 text-amber-400" />
-            {food.rating ?? "New"}
-          </span>
+          <div className="mt-5 flex items-center justify-between">
+            <span className="font-bold text-lg">{money(food.price)}</span>
+            <button
+              type="button"
+              disabled={!food.available}
+              onClick={() =>
+                isFullChicken(food)
+                  ? setShowAccompanimentModal(true)
+                  : add(food)
+              }
+              className="bg-charcoal flex size-11 items-center justify-center rounded-full text-white transition hover:rotate-6 hover:bg-friday disabled:opacity-30"
+              aria-label={`Add ${displayFoodName(food.name)} to cart`}
+            >
+              <Plus size={19} />
+            </button>
+          </div>
         </div>
-        <div className="mt-5 flex items-center justify-between">
-          <span className="font-bold text-lg">{money(food.price)}</span>
-          <button
-            type="button"
-            disabled={!food.available}
-            onClick={() =>
-              isFullChicken(food)
-                ? setShowAccompanimentModal(true)
-                : add(food)
-            }
-            className="bg-charcoal flex size-11 items-center justify-center rounded-full text-white transition hover:rotate-6 hover:bg-friday disabled:opacity-30"
-            aria-label={`Add ${displayFoodName(food.name)} to cart`}
-          >
-            <Plus size={19} />
-          </button>
-        </div>
-      </div>
-    </article>
-    {showAccompanimentModal && (
-      <AccompanimentModal
-        food={food}
-        onClose={() => setShowAccompanimentModal(false)}
-        onAdd={(quantity, accompaniments) =>
-          add(food, quantity, accompaniments)
-        }
-      />
-    )}
+      </article>
+      {showAccompanimentModal && (
+        <AccompanimentModal
+          food={food}
+          onClose={() => setShowAccompanimentModal(false)}
+          onAdd={(quantity, accompaniments) =>
+            add(food, quantity, accompaniments)
+          }
+        />
+      )}
     </>
   );
 }
@@ -673,9 +672,7 @@ export function OrderSummary({
       </div>
       <div className="my-6 flex items-end justify-between">
         <span className="font-bold">Total</span>
-        <span className="font-display text-2xl">
-          {money(subtotal)}
-        </span>
+        <span className="font-display text-2xl">{money(subtotal)}</span>
       </div>
       {action}
       <p className="mt-4 text-center text-xs leading-5 text-stone-400">
